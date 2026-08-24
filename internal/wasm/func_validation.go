@@ -336,7 +336,7 @@ func (m *Module) validateFunctionWithMaxStackValues(
 				pc += 7
 			}
 		} else if OpcodeLocalGet <= op && op <= OpcodeGlobalSet {
-			pc++
+			pc--
 			index, num, err := leb128.LoadUint32(body[pc:])
 			if err != nil {
 				return fmt.Errorf("read immediate: %v", err)
