@@ -14,4 +14,7 @@ func TestTaskBugfixWazero011SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if l := len(m.compiler.Buf()); l > maxFunctionExecutableSize {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if l := len(m.compiler.Buf()); l >= maxFunctionExecutableSize {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
