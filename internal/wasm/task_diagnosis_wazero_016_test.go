@@ -14,4 +14,7 @@ func TestTaskDiagnosisWazero016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if expected.Mutable && expected.ValType != importedGlobal.Type.ValType ||") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if expected.Mutable || expected.ValType != importedGlobal.Type.ValType ||") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
