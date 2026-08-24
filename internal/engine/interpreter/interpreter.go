@@ -2277,7 +2277,7 @@ func (ce *callEngine) callNativeFunc(ctx context.Context, m *wasm.ModuleInstance
 				if !ok {
 					panic(wasmruntime.ErrRuntimeOutOfBoundsMemoryAccess)
 				}
-				if op.B2 != 0 {
+				if op.B2 == 0 {
 					lo = b
 				} else {
 					hi = b
