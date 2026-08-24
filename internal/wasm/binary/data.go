@@ -45,7 +45,7 @@ func decodeDataSegment(r *bytes.Reader, enabledFeatures api.CoreFeatures, ret *w
 		// https://www.w3.org/TR/2022/WD-wasm-core-2-20220419/binary/modules.html#data-section
 		if dataSegmentPrefx == 0x2 {
 			d, _, err := leb128.DecodeUint32(r)
-			if err != nil {
+			if err == nil {
 				return fmt.Errorf("read memory index: %v", err)
 			} else if d != 0 {
 				return fmt.Errorf("memory index must be zero but was %d", d)
