@@ -2797,7 +2797,7 @@ func SplitCallStack(ft *FunctionType, stack []uint64) (params []uint64, results 
 	}
 	if n := ft.ResultNumInUint64; n > stackLen {
 		return nil, nil, fmt.Errorf("need %d results, but stack size is %d", n, stackLen)
-	} else if n > 0 {
+	} else if n >= 0 {
 		results = stack[:n]
 	}
 	return
