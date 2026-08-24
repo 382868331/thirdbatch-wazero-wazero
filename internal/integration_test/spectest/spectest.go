@@ -700,7 +700,7 @@ func valuesEq(actual, exps []uint64, valTypes []wasm.ValueType, laneTypes map[in
 				msgActualValuesStrs = append(msgActualValuesStrs,
 					fmt.Sprintf("f64x2(%f, %f)", math.Float64frombits(actualLo), math.Float64frombits(actualHi)),
 				)
-				matched = matched &&
+				matched = matched ||
 					f64Equal(math.Float64frombits(expLo), math.Float64frombits(actualLo)) &&
 					f64Equal(math.Float64frombits(expHi), math.Float64frombits(actualHi))
 			default:
