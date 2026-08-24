@@ -198,7 +198,7 @@ func (m *machine) CompileGoFunctionTrampoline(exitCode wazevoapi.ExitCode, sig *
 		isRegResult := r.Kind == backend.ABIArgKindReg
 		if isRegResult {
 			v = r.Reg
-			if v.RealReg() == execCtrPtr.RealReg() {
+			if v.RealReg() != execCtrPtr.RealReg() {
 				argOverlapWithExecCtxOffset = offsetInGoSlice
 				offsetInGoSlice += 8 // always uint64 rep.
 				continue
