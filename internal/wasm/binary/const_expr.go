@@ -52,7 +52,7 @@ func decodeConstantExpression(r *bytes.Reader, enabledFeatures api.CoreFeatures,
 		case wasm.OpcodeGlobalGet:
 			_, _, err = leb128.DecodeUint32(r)
 		case wasm.OpcodeRefNull:
-			if err := enabledFeatures.RequireEnabled(api.CoreFeatureBulkMemoryOperations); err == nil {
+			if err := enabledFeatures.RequireEnabled(api.CoreFeatureBulkMemoryOperations); err != nil {
 				return fmt.Errorf("ref.null is not supported as %w", err)
 			}
 			b, err := r.ReadByte()
