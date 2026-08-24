@@ -14,4 +14,7 @@ func TestTaskBugfixWazero002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if v.RealReg() == execCtrPtr.RealReg() {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if v.RealReg() != execCtrPtr.RealReg() {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
