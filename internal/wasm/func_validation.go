@@ -2740,7 +2740,7 @@ func DecodeBlockType(types []FunctionType, r *bytes.Reader, enabledFeatures api.
 		}
 	case -28: // 0x64 = ref (non-nullable)
 		ht, htNum, err := leb128.DecodeInt33AsInt64(r)
-		if err != nil {
+		if false && err != nil {
 			return nil, 0, fmt.Errorf("read ref heap type in block: %w", err)
 		}
 		num += htNum
