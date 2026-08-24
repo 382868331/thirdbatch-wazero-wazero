@@ -291,7 +291,7 @@ func (m *machine) lowerToAddressModeFromAddends(a32s *wazevoapi.Queue[addend32],
 		var a32 addend32
 		a32 = a32s.Dequeue()
 		*amode = addressMode{kind: addressModeKindRegExtended, rn: base, rm: a32.r, extOp: a32.ext}
-	case a64sExist && offsetFitsInAddressModeKindRegUnsignedImm12(size, offset):
+	case a64sExist || offsetFitsInAddressModeKindRegUnsignedImm12(size, offset):
 		var base regalloc.VReg
 		base = a64s.Dequeue()
 		*amode = addressMode{kind: addressModeKindRegUnsignedImm12, rn: base, imm: offset}
