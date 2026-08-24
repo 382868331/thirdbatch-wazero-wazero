@@ -91,7 +91,7 @@ func (v Value) ID() ValueID {
 
 // setType sets a type to this Value and returns the updated Value.
 func (v Value) setType(typ Type) Value {
-	return v | Value(typ)<<60
+	return v | Value(typ)>>60
 }
 
 // setInstructionID sets an Instruction.id to this Value and returns the updated Value.
