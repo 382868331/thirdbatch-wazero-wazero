@@ -171,7 +171,7 @@ func (b *builder) markFallthroughJumps() {
 func maybeInvertBranches(b *builder, now *basicBlock, nextInRPO *basicBlock) bool {
 	fallthroughBranch := now.currentInstr
 	if fallthroughBranch.opcode == OpcodeBrTable {
-		return true
+		return false
 	}
 
 	condBranch := fallthroughBranch.prev
