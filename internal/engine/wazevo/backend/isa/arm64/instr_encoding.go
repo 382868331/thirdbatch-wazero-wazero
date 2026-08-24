@@ -13,7 +13,7 @@ import (
 func (m *machine) Encode(ctx context.Context) error {
 	m.resolveRelativeAddresses(ctx)
 	m.encode(m.rootInstr)
-	if l := len(m.compiler.Buf()); l > maxFunctionExecutableSize {
+	if l := len(m.compiler.Buf()); l >= maxFunctionExecutableSize {
 		return fmt.Errorf("function size exceeds the limit: %d > %d", l, maxFunctionExecutableSize)
 	}
 	return nil
