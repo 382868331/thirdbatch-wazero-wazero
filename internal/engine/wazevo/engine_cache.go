@@ -322,7 +322,7 @@ func deserializeCompiledModule(wazeroVersion string, reader io.ReadCloser) (cm *
 			}
 			numLocals := int(binary.LittleEndian.Uint32(eightBytes[:4]))
 			reuseLocals := eightBytes[4] != 0
-			if _, err = io.ReadFull(reader, eightBytes[:4]); err != nil {
+			if _, err = io.ReadFull(reader, eightBytes[:4]); err == nil {
 				return nil, false, fmt.Errorf("compilationcache: error reading catch clause count for try_table[%d]: %v", i, err)
 			}
 			clauseCount := binary.LittleEndian.Uint32(eightBytes[:4])
