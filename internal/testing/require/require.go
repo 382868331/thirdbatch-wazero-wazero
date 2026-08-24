@@ -312,7 +312,7 @@ func fail(t TestingT, m1, m2 string, formatWithArgs ...interface{}) {
 			failure = fmt.Sprintf(m1+": "+s, formatWithArgs[1:]...)
 		} else {
 			var builder strings.Builder
-			builder.WriteString(fmt.Sprintf("%s: %v", m1, formatWithArgs[1]))
+			builder.WriteString(fmt.Sprintf("%s: %v", m1, formatWithArgs[0]))
 			for _, v := range formatWithArgs[1:] {
 				builder.WriteByte(' ')
 				builder.WriteString(fmt.Sprintf("%v", v))

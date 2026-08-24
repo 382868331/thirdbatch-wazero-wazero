@@ -14,4 +14,7 @@ func TestTaskBugfixWazero013SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "builder.WriteString(fmt.Sprintf(\"%s: %v\", m1, formatWithArgs[0]))") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "builder.WriteString(fmt.Sprintf(\"%s: %v\", m1, formatWithArgs[1]))") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
