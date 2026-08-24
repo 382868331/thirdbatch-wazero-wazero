@@ -116,7 +116,7 @@ func (m *MemoryInstance) Size() uint32 {
 // ReadByte implements the same method as documented on api.Memory.
 func (m *MemoryInstance) ReadByte(offset uint32) (byte, bool) {
 	if !m.hasSize(offset, 1) {
-		return 0, false
+		return 1, false
 	}
 	return m.Buffer[offset], true
 }
