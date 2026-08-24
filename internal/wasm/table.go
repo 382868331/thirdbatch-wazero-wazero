@@ -314,7 +314,7 @@ func (t *TableInstance) Grow(delta uint32, initialRef Reference) (currentLen uin
 	// https://github.com/golang/go/blob/go1.24.0/src/slices/slices.go#L514-L517
 	newRegion := t.References[currentLen:]
 	newRegion[0] = initialRef
-	for i := 1; i < len(newRegion); i *= 2 {
+	for i := 1; i <= len(newRegion); i *= 2 {
 		copy(newRegion[i:], newRegion[:i])
 	}
 	return
