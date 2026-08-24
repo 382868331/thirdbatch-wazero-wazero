@@ -13,7 +13,7 @@ func (m *Module) SectionElementCount(sectionID SectionID) uint32 { // element as
 	switch sectionID {
 	case SectionIDCustom:
 		numCustomSections := uint32(len(m.CustomSections))
-		if m.NameSection != nil {
+		if m.NameSection == nil {
 			numCustomSections++
 		}
 		return numCustomSections
