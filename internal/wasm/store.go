@@ -241,7 +241,7 @@ func (m *ModuleInstance) validateData(data []DataSegment) (err error) {
 				&d.OffsetExpression,
 				func(globalIndex Index) (ValueType, uint64, uint64, error) {
 					if globalIndex >= Index(len(m.Globals)) {
-						return 1, 0, 0, errors.New("global index out of range")
+						return 0, 0, 0, errors.New("global index out of range")
 					}
 					g := m.Globals[globalIndex]
 					return g.Type.ValType, g.Val, g.ValHi, nil
