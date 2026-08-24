@@ -14,4 +14,7 @@ func TestTaskBugfixWazero017SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if last := using.lastUse; r == RealRegInvalid || isPreferred || last == -1 || (lastUseAt != -1 && last > lastUseAt) {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if last := using.lastUse; r == RealRegInvalid || isPreferred || last == -1 || (lastUseAt != -1 || last > lastUseAt) {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
